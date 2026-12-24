@@ -1,6 +1,6 @@
 # Tea
 
-A local-first time tracker for macOS. Track work with a timer or add it manually, organize entries by project and tag, and see what to bill based on the time you logged. Tea runs offline without an account, a server, or cloud sync.
+An open-source, local-first time tracker for macOS. Track work with a timer or add it manually, organize entries by project and tag, and see what to bill based on the time you logged. Tea runs offline without an account, a server, or cloud sync.
 
 ## Installation
 
