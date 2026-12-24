@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">Tea time tracking logo</title>
+  <rect id="tile" width="100" height="100" rx="22" fill="#E2EDE8"/>
+  <g fill="none" stroke="#48806D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 29H73V60Q73 75 50 75Q27 75 27 60Z"/>
+    <path d="M50 39V51L60 57M73 37H79Q89 37 85 48Q82 55 73 55"/>
+  </g>
+</svg>

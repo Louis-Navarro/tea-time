@@ -1,0 +1,25 @@
+:root {
+  /* Brand colours */
+  --primary: #48806d;
+  --primary-hover: #32604f;
+  --secondary: #9bc1b2;
+  --background: #e2ede8;
+  --surface: #f4f9f6;
+  --border: #caddd4;
+  --text: #243b32;
+  --text-muted: #65786f;
+
+  /* Functional colours — shared with Muesli */
+  --success: #527a55;
+  --warning: #b58a3c;
+  --error: #b84f45;
+  --recording: #b84f45;
+  --info: #607d8b;
+
+  /* Functional backgrounds */
+  --success-bg: #e6ede3;
+  --warning-bg: #f5ecd9;
+  --error-bg: #f5e3de;
+  --recording-bg: #f5e3de;
+  --info-bg: #e5ecef;
+}
