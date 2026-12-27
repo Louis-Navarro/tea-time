@@ -1,4 +1,6 @@
 mod ledger;
+#[cfg(target_os = "macos")]
+mod menu_bar;
 pub mod colours {
     use eframe::egui::Color32;
     include!(concat!(env!("OUT_DIR"), "/colours.rs"));
@@ -10,9 +12,29 @@ use ledger::*;
 use std::{fs, path::PathBuf};
 
 const PAGES: [&str; 5] = ["Time tracker", "Reports", "Projects", "Tags", "Settings"];
-impl eframe::App for App {
+struct Desktop {
+    app: App,
+    #[cfg(target_os = "macos")]
+    menu: menu_bar::MenuBar,
+}
+
+impl eframe::App for Desktop {
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
-        self.draw(ctx)
+        #[cfg(target_os = "macos")]
+        let toggle = self.menu.take_toggle();
+        #[cfg(target_os = "macos")]
+        if let Some(now) = toggle {
+            self.app.toggle_timer(now);
+        }
+        self.app.draw(ctx);
+        #[cfg(target_os = "macos")]
+        {
+            self.menu.set_running(self.app.db.running.is_some());
+            if toggle.is_some() && self.app.dirty {
+                // Bring a failed save to the user's attention even when minimized.
+                self.menu.open_window();
+            }
+        }
     }
 }
 impl App {
@@ -193,9 +215,12 @@ fn main() {
         opts,
         Box::new(move |cc| {
             let logo = setup(&cc.egui_ctx, icon);
-            Ok(Box::new(
-                App::open(logo).map_err(|e| std::io::Error::other(e.to_string()))?,
-            ))
+            let app = App::open(logo).map_err(|e| std::io::Error::other(e.to_string()))?;
+            Ok(Box::new(Desktop {
+                app,
+                #[cfg(target_os = "macos")]
+                menu: menu_bar::MenuBar::new(&cc.egui_ctx),
+            }))
         }),
     );
     if let Err(e) = result {
@@ -444,11 +469,14 @@ impl App {
         });
         self.dirty |= before != (e.project.clone(), e.tags.clone(), e.bill, e.rate);
         if toggle {
-            self.db.toggle(now);
-            self.dirty = true;
-            if active.is_some() {
-                self.reveal(self.db.entries.len() - 1)
-            }
+            self.toggle_timer(now);
+        }
+    }
+    fn toggle_timer(&mut self, now: i64) {
+        self.db.toggle(now);
+        self.dirty = true;
+        if self.db.running.is_none() {
+            self.reveal(self.db.entries.len() - 1);
         }
     }
     fn export(&mut self, ids: &[usize]) {
@@ -623,8 +651,7 @@ impl App {
                     }
                 }
                 if resume {
-                    self.db.toggle(Local::now().timestamp());
-                    self.dirty = true;
+                    self.toggle_timer(Local::now().timestamp());
                 }
             }
         });
@@ -948,4 +975,24 @@ fn screens_and_filters() {
     show(&mut app);
     app.filter.billing = 2;
     assert!(app.visible().is_empty());
+
+    // Menu bar commands also run when the tracker is off screen.
+    app.page = 4;
+    app.edit = None;
+    app.db.draft.text = "Review".into();
+    app.db.draft.bill = true;
+    app.toggle_timer(1_700_000_000);
+    show(&mut app);
+    let saved = Ledger::load(&app.path).unwrap();
+    assert_eq!(saved.running, Some(1_700_000_000));
+    assert_eq!(saved.draft.text, "Review");
+    app.toggle_timer(1_700_000_060);
+    show(&mut app);
+    let saved = Ledger::load(&app.path).unwrap();
+    fs::remove_file(&app.path).unwrap();
+    assert!(saved.running.is_none());
+    assert_eq!(saved.entries.len(), 2);
+    assert_eq!(saved.entries[1].text, "Review");
+    assert_eq!(saved.entries[1].seconds, 60);
+    assert!(app.visible().contains(&1));
 }

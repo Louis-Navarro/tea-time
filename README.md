@@ -36,6 +36,7 @@ The project builds for your Mac’s architecture, targets macOS 12 or later, and
 
 ## Features
 
+- **Menu bar timer.** While Tea is open, click the cup in the macOS menu bar to start the current draft or stop and save the running task. The cup turns red while tracking. Use **Open Tea** to bring the window back, even when minimized.
 - **A timer that keeps counting when Tea is closed.** Reopen the app to stop it, or use the play button beside a past entry to start a new session with the same description, project, and tags.
 - **Project rates and automatic billing totals.** Tea multiplies billable time by the entry's hourly rate and adds up the amounts for your report. Changing a project's default rate leaves saved entries at their recorded rates.
 - **Multiple tags per entry.** Use tags for clients, work types, or anything else you want to filter across projects.
