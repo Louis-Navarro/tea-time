@@ -35,4 +35,4 @@ dmg:
 	STAGE=$(mktemp -d -t tea-dmg)                       
 	ditto builds/Tea.app "$STAGE/Tea.app"
 	ln -s /Applications "$STAGE/Applications"
-	hdiutil create -volname Tea -srcfolder "$STAGE" -format UDZO builds/Tea.app
+	hdiutil create -volname Tea -srcfolder "$STAGE" -format UDZO builds/Tea.dmg
