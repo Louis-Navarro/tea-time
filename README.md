@@ -6,7 +6,7 @@ An open-source, local-first time tracker for macOS. Track work with a timer or a
 
 ### One line installation
 
-There’s no packaged macOS release or one-line installer yet. For now, build Muesli from source.
+You can download the DMG installer in the release section.
 
 ### Build from source
 
@@ -20,6 +20,12 @@ open Tea.app
 ```
 
 `make package` runs the tests and creates both `Tea.app` and `dist/Tea.zip`.
+
+### Run and archive in Xcode
+
+Open `Tea.xcodeproj`, select the **Tea** scheme and **My Mac**, then choose **Product → Run**. Choose **Product → Archive** to build a release archive and open it in Organizer.
+
+The project builds for your Mac’s architecture, targets macOS 12 or later, and signs locally by default. To distribute the archive, configure your Apple Developer team and distribution signing in Xcode.
 
 ## Usage
 
