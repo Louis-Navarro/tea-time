@@ -32,7 +32,8 @@ prepare-bundle-resources:
 	cd "$(ICON_BUILD_DIR)" && /usr/libexec/PlistBuddy -c 'Merge icons.plist' Info.plist
 
 dmg:
-	STAGE=$(mktemp -d -t tea-dmg)                       
-	ditto builds/Tea.app "$STAGE/Tea.app"
-	ln -s /Applications "$STAGE/Applications"
-	hdiutil create -volname Tea -srcfolder "$STAGE" -format UDZO builds/Tea.dmg
+	STAGE=$$(mktemp -d -t tea-dmg);\
+	ditto builds/Tea.app "$$STAGE/Tea.app";\
+	ln -s /Applications "$$STAGE/Applications";\
+	rm -f builds/Tea.dmg;\
+	hdiutil create -volname Tea -srcfolder "$$STAGE" -format UDZO builds/Tea.dmg
